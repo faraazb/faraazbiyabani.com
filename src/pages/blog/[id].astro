@@ -4,6 +4,7 @@ import { h1, h2, h3, h4, h5, h6 } from "@components/heading";
 import Layout from "@layouts/Layout.astro";
 import { getImage } from "astro:assets";
 import BlogSeo from "@seo/Blog.astro";
+import "@styles/code-blocks.css";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -76,6 +77,25 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
   </article>
 </Layout>
 
+<script>
+  // Copy buttons on code blocks. In shell blocks, only the command lines
+  // (not their output) are copied.
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    ".code-block__copy",
+  )) {
+    button.addEventListener("click", async () => {
+      const figure = button.closest(".code-block")!;
+      const lines = figure.querySelectorAll(
+        figure.matches(".is-terminal") ? ".line.is-command" : ".line",
+      );
+      const text = [...lines].map((line) => line.textContent).join("\n");
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+      setTimeout(() => (button.textContent = "Copy"), 1500);
+    });
+  }
+</script>
+
 <style>
   dl {
     display: flex;
@@ -89,7 +109,8 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
   }
 
   /* Everything below targets rendered MDX, which scoped styles don't reach. */
-  article :global(code) {
+  /* Inline code only; code blocks are styled in styles/code-blocks.css. */
+  article :global(:not(pre) > code) {
     background-color: var(--code-bg);
     padding: 0.125em 0.25em;
     border-radius: 0.25rem;

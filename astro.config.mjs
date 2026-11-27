@@ -2,9 +2,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import icon from "astro-icon";
-import expressiveCode from "astro-expressive-code";
-import { createInlineSvgUrl } from "astro-expressive-code";
-import { expressiveCodeCursor, expressiveCodeTerminal } from "./src/utils";
+import { codeBlocks } from "./src/utils/shiki-code-blocks";
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,26 +19,19 @@ export default defineConfig({
       // subsets: ["latin", "cyrillic"],
     },
   ],
-  integrations: [
-    sitemap(),
-    icon(),
-    expressiveCode({
-      plugins: [expressiveCodeTerminal(), expressiveCodeCursor()],
-      themes: ["rose-pine-dawn", "poimandres"],
-      themeCssSelector: (theme, { styleVariants }) => {
-        return `.${theme.type}`;
-      },
-      styleOverrides: {
-        frames: {
-          copyIcon: createInlineSvgUrl(
-            `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><path fill="currentColor" d="M216 32H88a8 8 0 0 0-8 8v40H40a8 8 0 0 0-8 8v128a8 8 0 0 0 8 8h128a8 8 0 0 0 8-8v-40h40a8 8 0 0 0 8-8V40a8 8 0 0 0-8-8m-56 176H48V96h112Zm48-48h-32V88a8 8 0 0 0-8-8H96V48h112Z"/></svg>`,
-          ),
-        },
-      },
-    }),
-    mdx(),
-  ],
+  integrations: [sitemap(), icon(), mdx()],
   site: "https://faraazbiyabani.com",
+  markdown: {
+    // Code blocks: Shiki at build time; colours as CSS variables so the
+    // .light/.dark theme class picks them (see styles/code-blocks.css).
+    shikiConfig: {
+      themes: { light: "rose-pine-dawn", dark: "poimandres" },
+      defaultColor: false,
+      // Languages only reached through ```diff lang="…" (not a fence language).
+      langs: ["toml"],
+      transformers: [codeBlocks()],
+    },
+  },
   // ClientRouter used to prefetch links; keep that without the router.
   prefetch: {
     prefetchAll: true,

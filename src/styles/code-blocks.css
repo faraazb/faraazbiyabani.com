@@ -1,0 +1,122 @@
+/* Blog code blocks: markup comes from utils/shiki-code-blocks.ts. */
+
+/* Dual themes: Shiki emits --shiki-light / --shiki-dark on every token. */
+.code-block pre,
+.code-block pre span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+.dark .code-block pre,
+.dark .code-block pre span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+.code-block {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.code-block__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.code-block__label {
+  flex: 1;
+}
+
+.code-block__copy {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  cursor: pointer;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 0.9rem 0;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.code-block pre code {
+  display: block;
+  width: fit-content;
+  min-width: 100%;
+}
+
+.code-block .line {
+  display: inline-block;
+  min-width: 100%;
+  padding: 0 1rem;
+}
+
+/* Prompt before shell command lines (output lines have none). */
+.code-block .line.is-command::before {
+  content: "❯ ";
+  color: var(--link);
+}
+
+/* Diff markers. */
+.code-block .line.is-diff::before {
+  display: inline-block;
+  width: 1.25ch;
+  margin-left: -1ch;
+}
+
+.code-block .line.is-add {
+  background: color-mix(in oklab, var(--emerald-500) 15%, transparent);
+}
+
+.code-block .line.is-add::before {
+  content: "+";
+  color: var(--emerald-500);
+}
+
+.code-block .line.is-remove {
+  background: color-mix(in oklab, var(--red-500) 15%, transparent);
+}
+
+.code-block .line.is-remove::before {
+  content: "-";
+  color: var(--red-500);
+}
+
+/* Blinking cursor at the end of a line. */
+.code-block .line.has-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 0.8ch;
+  height: 1em;
+  margin-left: 0.25ch;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: code-block-blink 1s steps(2, start) infinite;
+}
+
+@keyframes code-block-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-block .line.has-cursor::after {
+    animation: none;
+  }
+}
