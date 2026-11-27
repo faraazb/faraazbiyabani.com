@@ -130,10 +130,9 @@ const links = [
     });
   }
 
-  // Picking anything in the mobile menu closes it, including after navigation.
-  menu.addEventListener("click", (event) => {
-    if ((event.target as Element).closest(".nav-menu-item")) closeMenu();
-  });
+  // Any tap inside the mobile menu closes it: picking a link or the theme
+  // toggle, or tapping the empty space around them. Also close after navigation.
+  menu.addEventListener("click", closeMenu);
   document.addEventListener("astro:after-swap", closeMenu);
 
   // Close the menu once the page is scrolled (ignoring tiny incidental scrolls).
