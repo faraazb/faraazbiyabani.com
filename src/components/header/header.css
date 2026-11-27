@@ -121,43 +121,97 @@
   }
 }
 
-/* Two bars that morph into an ✕ while the menu is open. */
-.nav-button__bars {
-  position: relative;
+/* Menu icon: stroke morph. Three SVG lines whose visible dash slides along
+   each path, turning the hamburger into an ✕ while the menu is open. */
+.menu-icon {
   display: block;
-  width: 18px;
-  height: 1.5px;
+  width: 28px;
+  height: 28px;
 }
 
-.nav-button__bars::before,
-.nav-button__bars::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 18px;
-  height: 1.5px;
-  border-radius: 1px;
-  background-color: currentColor;
-  transition: transform 350ms var(--menu-ease);
+.menu-icon__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transition:
+    stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.nav-button__bars::before {
-  transform: translateY(-3.5px);
+.menu-icon__line--1,
+.menu-icon__line--3 {
+  stroke-dasharray: 60 207;
 }
 
-.nav-button__bars::after {
-  transform: translateY(3.5px);
+.menu-icon__line--2 {
+  stroke-dasharray: 60 60;
 }
 
 #nav-header:has(.nav-menu-items:is(:popover-open, .is-open)) {
-  .nav-button__bars::before {
-    transform: rotate(45deg);
+  .menu-icon__line--1,
+  .menu-icon__line--3 {
+    stroke-dasharray: 90 207;
+    stroke-dashoffset: -134;
   }
 
-  .nav-button__bars::after {
-    transform: rotate(-45deg);
+  .menu-icon__line--2 {
+    stroke-dasharray: 1 60;
+    stroke-dashoffset: -30;
   }
 }
+
+/* Menu icon alternative: slider. The outer bars rotate into an ✕ while the
+   middle one slides out. To use it, swap the markup in Header.astro and
+   uncomment this block (the stroke-morph rules above can then go).
+
+.menu-slider {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.menu-slider i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  border-radius: 1px;
+  background: currentColor;
+  transition:
+    translate 350ms var(--menu-ease),
+    rotate 350ms var(--menu-ease),
+    opacity 250ms ease;
+}
+
+.menu-slider i:nth-child(1) {
+  translate: 0 -5.5px;
+}
+
+.menu-slider i:nth-child(3) {
+  translate: 0 5.5px;
+}
+
+#nav-header:has(.nav-menu-items:is(:popover-open, .is-open)) {
+  .menu-slider i:nth-child(1) {
+    translate: 0 0;
+    rotate: 45deg;
+  }
+
+  .menu-slider i:nth-child(2) {
+    translate: -16px 0;
+    opacity: 0;
+  }
+
+  .menu-slider i:nth-child(3) {
+    translate: 0 0;
+    rotate: -45deg;
+  }
+}
+*/
 
 /* Mobile menu: a native popover, so it opens/closes without JavaScript and
    light-dismisses on tap outside or Esc. Closed state first, open state below.
