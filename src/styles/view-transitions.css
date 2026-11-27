@@ -16,6 +16,22 @@
   view-transition-name: site-header;
 }
 
+/* The header is identical on every page, so don't animate it: show the new
+   one immediately, above the sliding page. (Its box must not paint outside
+   itself either; see the box-shadow note in header.css.) */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 main.content {
   view-transition-name: page;
 }

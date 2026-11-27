@@ -22,9 +22,10 @@
   transition:
     background-color 0.1s cubic-bezier(0.28, 0.11, 0.32, 1),
     top 500ms ease-in-out;
-  box-shadow:
-    rgba(0, 0, 0, 0.05) 0 1px 24px 0,
-    rgba(0, 0, 0, 0.08) 0 0 0 1px;
+  /* An inset hairline instead of an outer shadow: nothing may paint outside the
+     header's box, or Safari squeezes its view-transition snapshot (which
+     includes that overflow) into the header's size, making it jump. */
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
   z-index: 2;
 }
 
