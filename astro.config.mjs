@@ -1,5 +1,4 @@
 import { defineConfig, fontProviders } from "astro/config";
-import preact from "@astrojs/preact";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import icon from "astro-icon";
@@ -23,9 +22,6 @@ export default defineConfig({
     },
   ],
   integrations: [
-    preact({
-      compat: true,
-    }),
     sitemap(),
     icon(),
     expressiveCode({

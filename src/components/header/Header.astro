@@ -1,0 +1,139 @@
+---
+import { FaraazBiyabani, Hamburger, Moon, Sun } from "@icons/index";
+import "./header.css";
+
+const links = [
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  { href: "/resume", label: "Resume" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<header id="nav-header" transition:persist>
+  <div class="header__content">
+    <div class="logo">
+      <a
+        href="/"
+        id="logo-link"
+        draggable="false"
+        aria-label="Link to home page"
+      >
+        <FaraazBiyabani />
+      </a>
+    </div>
+    <nav class="nav-links" aria-label="Main">
+      <button
+        type="button"
+        title="Switch Theme"
+        class="nav-link icon-button theme-toggle"
+      >
+        <Moon class="theme-icon theme-icon--moon" />
+        <Sun class="theme-icon theme-icon--sun" />
+      </button>
+      {links.map(({ href, label }) => (
+        <a href={href} class="nav-link">
+          {label}
+        </a>
+      ))}
+    </nav>
+    <button
+      type="button"
+      class="nav-button"
+      popovertarget="nav-menu"
+      aria-label="Menu"
+    >
+      <Hamburger />
+    </button>
+  </div>
+  <nav id="nav-menu" class="nav-menu-items" popover aria-label="Main">
+    <button
+      type="button"
+      class="nav-menu-item icon-button theme-toggle"
+      aria-label="Switch theme"
+    >
+      <Moon class="theme-icon theme-icon--moon" />
+      <Sun class="theme-icon theme-icon--sun" />
+      <span class="icon-button-label">Switch Theme</span>
+    </button>
+    {links.map(({ href, label }) => (
+      <a href={href} class="nav-menu-item">
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  // The header is persisted across client-side navigations (transition:persist),
+  // so this module runs once and its listeners stay attached.
+  const header = document.getElementById("nav-header")!;
+  const menu = document.getElementById("nav-menu")!;
+  const hasPopover = Object.prototype.hasOwnProperty.call(
+    HTMLElement.prototype,
+    "popover",
+  );
+
+  const closeMenu = () => {
+    if (hasPopover) {
+      menu.hidePopover();
+    } else {
+      menu.classList.remove("is-open");
+    }
+  };
+
+  // Fallback for browsers without the Popover API (e.g. iOS Safari < 17).
+  if (!hasPopover) {
+    header.querySelector(".nav-button")!.addEventListener("click", () => {
+      menu.classList.toggle("is-open");
+    });
+  }
+
+  // Theme toggle (desktop button and the one in the mobile menu).
+  for (const button of header.querySelectorAll(".theme-toggle")) {
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.classList.contains("dark") ? "light" : "dark";
+      root.className = next;
+      try {
+        sessionStorage.setItem("theme", next);
+      } catch {}
+    });
+  }
+
+  // Picking anything in the mobile menu closes it, including after navigation.
+  menu.addEventListener("click", (event) => {
+    if ((event.target as Element).closest(".nav-menu-item")) closeMenu();
+  });
+  document.addEventListener("astro:after-swap", closeMenu);
+
+  // Hide the header while scrolling down, show it again when scrolling up.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reducedMotion.matches) {
+    const threshold = 100;
+    let previousScrollY = window.scrollY;
+    let ticking = false;
+
+    const updateScrollDirection = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+      if (Math.abs(scrollY - previousScrollY) < threshold) return;
+      const down = scrollY > previousScrollY;
+      header.classList.toggle("scroll-down", down);
+      header.classList.toggle("scroll-up", !down);
+      previousScrollY = Math.max(scrollY, 0);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollDirection);
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

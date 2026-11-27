@@ -25,7 +25,7 @@ const isProduction = import.meta.env.PROD;
   </head>
   <body>
     <div class="root">
-      <Header client:only="preact" transition:persist />
+      <Header />
       <slot />
       <Footer transition:persist />
     </div>

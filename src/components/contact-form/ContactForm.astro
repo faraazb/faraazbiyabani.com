@@ -1,0 +1,113 @@
+---
+import { PaperPlane } from "@icons/index";
+import "./contact-form.css";
+---
+
+<section class="contact">
+  <div class="container">
+    <h2 class="header-2">Get in touch</h2>
+    <form class="contact-form" id="contact-form">
+      <div class="form-item input-field">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          type="text"
+          name="name"
+          required
+          placeholder="Your name"
+          autocomplete="name"
+        />
+      </div>
+      <div class="form-item input-field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          required
+          placeholder="Your email"
+          autocomplete="email"
+        />
+      </div>
+      <div class="form-item input-field message">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          placeholder="Your message..."
+        ></textarea>
+      </div>
+      <div class="form-item submit">
+        <button class="accent-button submit" type="submit">
+          <PaperPlane class="icon" />
+          <span class="loader" style="display: none"></span>
+          <span>Send</span>
+        </button>
+      </div>
+      <div class="form-response" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  declare global {
+    interface Window {
+      Pageclip?: {
+        send: (
+          siteKey: string,
+          formName: string,
+          data: Record<string, FormDataEntryValue>,
+          callback: (error: unknown, response?: { data?: string }) => void,
+        ) => void;
+      };
+    }
+  }
+
+  const SITE_KEY = import.meta.env.PUBLIC_PAGECLIP_SITE_KEY;
+  const FORM_NAME = import.meta.env.PUBLIC_PAGECLIP_FORM_NAME;
+
+  // Runs on every page load (including client-side navigations), since the
+  // form is part of the page content rather than a persisted element.
+  document.addEventListener("astro:page-load", () => {
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    if (!form) return;
+
+    const button = form.querySelector<HTMLButtonElement>(
+      "button[type=submit]",
+    )!;
+    const icon = button.querySelector<SVGElement>(".icon")!;
+    const loader = button.querySelector<HTMLElement>(".loader")!;
+    const response = form.querySelector<HTMLElement>(".form-response")!;
+
+    const setSubmitting = (submitting: boolean) => {
+      button.disabled = submitting;
+      icon.style.display = submitting ? "none" : "";
+      loader.style.display = submitting ? "" : "none";
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+
+      if (window.Pageclip) {
+        setSubmitting(true);
+        window.Pageclip.send(SITE_KEY, FORM_NAME, data, (error, result) => {
+          if (error) {
+            response.textContent = "Sorry! Please try again after sometime.";
+          } else if (result?.data === "ok") {
+            response.textContent = "Great! I will get back to you soon!";
+          }
+          setSubmitting(false);
+        });
+      } else {
+        response.textContent =
+          "Sorry! Your content blocker has probably blocked Pageclip (pageclip.js).";
+      }
+
+      setTimeout(() => {
+        response.textContent = "";
+      }, 15000);
+    });
+  });
+</script>

@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Name } from "@icons/types";
+import * as Icons from "@icons/index";
+
+const icons = {
+  sun: Icons.Sun,
+  moon: Icons.Moon,
+  hamburger: Icons.Hamburger,
+  javascript: Icons.JavaScript,
+  typescript: Icons.TypeScript,
+  database: Icons.Database,
+  git: Icons.Git,
+  react: Icons.React,
+  html: Icons.HTML,
+  css: Icons.CSS,
+  flask: Icons.Flask,
+  python: Icons.Python,
+  graphql: Icons.GraphQL,
+  paperPlane: Icons.PaperPlane,
+} satisfies Record<Name, unknown>;
+
+interface Props extends HTMLAttributes<"svg"> {
+  name: Name;
+  presetSize?: "default" | "medium";
+}
+
+const { name, presetSize, class: className, ...attributes } = Astro.props;
+const Component = icons[name];
+---
+
+<Component
+  class:list={["icon", className, presetSize && `icon--${presetSize}`]}
+  {...attributes}
+/>

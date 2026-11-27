@@ -106,19 +106,34 @@
 .nav-button {
   grid-column-start: nav;
   margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
   @media (--above-tablet) {
     display: none;
   }
 }
 
+/* Mobile menu: a native popover, so it opens/closes without JavaScript and
+   light-dismisses on tap outside or Esc. Closed state first, open state below. */
 .nav-menu-items {
-  display: flex;
+  /* Reset the UA popover styles. */
+  inset: 80px auto auto 0;
+  margin: 0;
+  border: none;
+  overflow: visible;
+  color: inherit;
+
+  display: none;
   flex-direction: column;
   row-gap: 20px;
-  padding: 4% 0 40px 8%;
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+  padding: 0 0 0 8%;
+  opacity: 0;
+  transform: translateY(-120%);
+  pointer-events: none;
   box-shadow:
     rgba(0, 0, 0, 0.05) 0 1px 24px 0,
     rgba(0, 0, 0, 0.08) 0 0 0 1px;
@@ -127,26 +142,35 @@
   backdrop-filter: saturate(180%) blur(20px);
   background-color: var(--header-bg);
   transition:
+    transform 300ms ease-in,
+    opacity 200ms ease-in,
+    padding 200ms ease-in,
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+  z-index: 1;
+  position: fixed;
+  width: 100%;
+}
+
+/* :is() is forgiving, so browsers without :popover-open still match .is-open. */
+.nav-menu-items:is(:popover-open, .is-open) {
+  display: flex;
+  padding: 4% 0 40px 8%;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
     background-color 0.5s cubic-bezier(0.28, 0.11, 0.32, 1),
     transform 450ms cubic-bezier(0.28, 0.11, 0.32, 1),
     opacity 250ms ease,
     padding 250ms ease,
-    top 500ms ease-in-out;
-  z-index: 1;
-  position: fixed;
-  top: 80px;
-  left: 0;
-  width: 100%;
+    display 450ms allow-discrete,
+    overlay 450ms allow-discrete;
 
-  &[data-closed] {
+  @starting-style {
     padding: 0 0 0 8%;
     opacity: 0;
     transform: translateY(-120%);
-    pointer-events: none;
-    transition:
-      transform 300ms ease-in,
-      opacity 200ms ease-in,
-      padding 200ms ease-in;
   }
 }
 
@@ -154,6 +178,12 @@
   color: var(--foreground);
 }
 
-.item-active {
+.nav-menu-item:focus-visible {
   outline: 3px solid #4369a8;
+}
+
+/* Show the icon for the theme you'd switch to: moon in light, sun in dark. */
+.dark .theme-icon--moon,
+:root:not(.dark) .theme-icon--sun {
+  display: none;
 }

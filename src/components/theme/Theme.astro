@@ -13,15 +13,10 @@
 </script>
 
 <script>
-  import { theme } from "src/store/theme";
-
-  theme.subscribe((value: string) => {
-    document.documentElement.className = value;
-  });
-
-  // Apply the theme to the incoming document before it is swapped in,
-  // so client-side navigations don't flash the default theme.
+  // Carry the current theme over to the incoming document before it is
+  // swapped in, so client-side navigations don't flash the default theme.
   document.addEventListener("astro:before-swap", (event) => {
-    event.newDocument.documentElement.className = theme.get();
+    event.newDocument.documentElement.className =
+      document.documentElement.className;
   });
 </script>
