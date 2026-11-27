@@ -11,12 +11,3 @@
     document.documentElement.className = stored || system;
   })();
 </script>
-
-<script>
-  // Carry the current theme over to the incoming document before it is
-  // swapped in, so client-side navigations don't flash the default theme.
-  document.addEventListener("astro:before-swap", (event) => {
-    event.newDocument.documentElement.className =
-      document.documentElement.className;
-  });
-</script>

@@ -67,12 +67,7 @@ import "./contact-form.css";
   const SITE_KEY = import.meta.env.PUBLIC_PAGECLIP_SITE_KEY;
   const FORM_NAME = import.meta.env.PUBLIC_PAGECLIP_FORM_NAME;
 
-  // Runs on every page load (including client-side navigations), since the
-  // form is part of the page content rather than a persisted element.
-  document.addEventListener("astro:page-load", () => {
-    const form = document.querySelector<HTMLFormElement>("#contact-form");
-    if (!form) return;
-
+  const setUpContactForm = (form: HTMLFormElement) => {
     const button = form.querySelector<HTMLButtonElement>(
       "button[type=submit]",
     )!;
@@ -109,5 +104,8 @@ import "./contact-form.css";
         response.textContent = "";
       }, 15000);
     });
-  });
+  };
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  if (form) setUpContactForm(form);
 </script>

@@ -1,0 +1,39 @@
+<script is:inline>
+  // Native cross-document view transitions (see styles/view-transitions.css).
+  // This must be a render-blocking script in <head>: `pagereveal` fires on the
+  // new page right before its first frame. It tags blog navigations with a
+  // direction so CSS can slide forwards (list → post) or backwards (post → list).
+  (() => {
+    const isBlogIndex = (path) => /^\/blog\/?$/.test(path);
+    const isPost = (path) => /^\/blog\/[^/]+\/?$/.test(path);
+
+    addEventListener("pagereveal", (event) => {
+      const transition = event.viewTransition;
+      if (!transition || !transition.types) return;
+
+      const activation = window.navigation && navigation.activation;
+      const fromUrl =
+        (activation && activation.from && activation.from.url) ||
+        document.referrer;
+      if (!fromUrl) return;
+
+      const from = new URL(fromUrl).pathname;
+      const to = location.pathname;
+      let type = null;
+
+      if (isBlogIndex(from) && isPost(to)) {
+        type = "slide-forwards";
+      } else if (isPost(from) && isBlogIndex(to)) {
+        type = "slide-backwards";
+      } else if (isPost(from) && isPost(to)) {
+        const back =
+          activation &&
+          activation.navigationType === "traverse" &&
+          activation.entry.index < activation.from.index;
+        type = back ? "slide-backwards" : "slide-forwards";
+      }
+
+      if (type) transition.types.add(type);
+    });
+  })();
+</script>

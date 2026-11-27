@@ -41,4 +41,8 @@ export default defineConfig({
     mdx(),
   ],
   site: "https://faraazbiyabani.com",
+  // ClientRouter used to prefetch links; keep that without the router.
+  prefetch: {
+    prefetchAll: true,
+  },
 });

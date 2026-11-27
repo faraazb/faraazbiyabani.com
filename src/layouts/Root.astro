@@ -3,8 +3,8 @@ import Footer from "@components/Footer.astro";
 import { Analytics } from "@components/analytics";
 import { Header } from "@components/header";
 import { Theme } from "@components/theme";
+import ViewTransitions from "@components/ViewTransitions.astro";
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
 import "@styles/main.css";
 
 const isProduction = import.meta.env.PROD;
@@ -19,7 +19,7 @@ const isProduction = import.meta.env.PROD;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {isProduction ? <link rel="sitemap" href="/sitemap-index.xml" /> : null}
     <Theme />
-    <ClientRouter />
+    <ViewTransitions />
     <Font cssVariable="--font-inter" />
     <slot name="head" />
   </head>
@@ -27,7 +27,7 @@ const isProduction = import.meta.env.PROD;
     <div class="root">
       <Header />
       <slot />
-      <Footer transition:persist />
+      <Footer />
     </div>
     <style>
       .root {

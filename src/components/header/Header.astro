@@ -11,7 +11,7 @@ const links = [
 ];
 ---
 
-<header id="nav-header" transition:persist>
+<header id="nav-header">
   <div class="header__content">
     <div class="logo">
       <a
@@ -94,8 +94,6 @@ const links = [
 </header>
 
 <script>
-  // The header is persisted across client-side navigations (transition:persist),
-  // so this module runs once and its listeners stay attached.
   const header = document.getElementById("nav-header")!;
   const menu = document.getElementById("nav-menu")!;
   const hasPopover = Object.prototype.hasOwnProperty.call(
@@ -131,9 +129,8 @@ const links = [
   }
 
   // Any tap inside the mobile menu closes it: picking a link or the theme
-  // toggle, or tapping the empty space around them. Also close after navigation.
+  // toggle, or tapping the empty space around them.
   menu.addEventListener("click", closeMenu);
-  document.addEventListener("astro:after-swap", closeMenu);
 
   // Close the menu once the page is scrolled (ignoring tiny incidental scrolls).
   const isMenuOpen = () =>

@@ -1,0 +1,95 @@
+/* Native cross-document view transitions: the browser animates between full
+   page loads, no client-side router needed. Unsupported browsers just navigate. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* The header gets its own layer so it stays put while the page changes;
+   everything in <main> transitions as one piece (a crossfade by default). */
+#nav-header {
+  view-transition-name: site-header;
+}
+
+main.content {
+  view-transition-name: page;
+}
+
+/* Blog: an iOS-style push. Forwards (list → post), the new page slides in from
+   the right over the old one, which drifts left and fades. Backwards reverses it.
+   The direction type is set in components/ViewTransitions.astro. */
+:root {
+  --page-slide-duration: 450ms;
+  --page-slide-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes page-in-from-right {
+  from {
+    translate: 100vw 0;
+  }
+}
+
+@keyframes page-out-to-left {
+  to {
+    translate: -30vw 0;
+    opacity: 0;
+  }
+}
+
+@keyframes page-in-from-left {
+  from {
+    translate: -30vw 0;
+    opacity: 0;
+  }
+}
+
+@keyframes page-out-to-right {
+  to {
+    translate: 100vw 0;
+  }
+}
+
+html:active-view-transition-type(
+    slide-forwards,
+    slide-backwards
+  )::view-transition-group(page) {
+  animation-duration: var(--page-slide-duration);
+  animation-timing-function: var(--page-slide-ease);
+}
+
+html:active-view-transition-type(
+    slide-forwards,
+    slide-backwards
+  )::view-transition-old(page),
+html:active-view-transition-type(
+    slide-forwards,
+    slide-backwards
+  )::view-transition-new(page) {
+  mix-blend-mode: normal;
+  animation-duration: var(--page-slide-duration);
+  animation-timing-function: var(--page-slide-ease);
+  animation-fill-mode: both;
+}
+
+html:active-view-transition-type(slide-forwards)::view-transition-old(page) {
+  animation-name: page-out-to-left;
+}
+
+html:active-view-transition-type(slide-forwards)::view-transition-new(page) {
+  animation-name: page-in-from-right;
+}
+
+/* Going back, the page leaving is the one on top. */
+html:active-view-transition-type(slide-backwards)::view-transition-old(page) {
+  animation-name: page-out-to-right;
+  z-index: 1;
+}
+
+html:active-view-transition-type(slide-backwards)::view-transition-new(page) {
+  animation-name: page-in-from-left;
+}
