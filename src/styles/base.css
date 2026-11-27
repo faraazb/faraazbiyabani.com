@@ -3,6 +3,11 @@
 }
 
 html {
+  /* Stop iOS Safari's text autosizing from enlarging wide blocks (e.g. code
+     blocks with long lines that scroll horizontally). The layout is already
+     responsive, so the browser shouldn't second-guess font sizes. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   /* height: -moz-available;
   height: -webkit-fill-available; */
   --section-margin-top: 150px;
