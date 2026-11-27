@@ -1,12 +1,27 @@
+<script is:inline>
+  // Runs before first paint so the correct theme class is set up front.
+  (() => {
+    let stored = null;
+    try {
+      stored = sessionStorage.getItem("theme");
+    } catch {}
+    const system = matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+    document.documentElement.className = stored || system;
+  })();
+</script>
+
 <script>
   import { theme } from "src/store/theme";
 
-  const setTheme = () =>
-    theme.subscribe((value: string) => {
-      document.documentElement.className = value;
-    });
+  theme.subscribe((value: string) => {
+    document.documentElement.className = value;
+  });
 
-  setTheme();
-
-  document.addEventListener("astro:after-swap", setTheme);
+  // Apply the theme to the incoming document before it is swapped in,
+  // so client-side navigations don't flash the default theme.
+  document.addEventListener("astro:before-swap", (event) => {
+    event.newDocument.documentElement.className = theme.get();
+  });
 </script>

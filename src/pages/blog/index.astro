@@ -23,7 +23,7 @@ const description = "Blog by Faraaz Biyabani";
     <title>{title}</title>
     <CommonSeo title={title} description={description} />
   </Fragment>
-  <div>
+  <div class="blog-index">
     <h1>Blog</h1>
     <ul>
       {
@@ -41,6 +41,14 @@ const description = "Blog by Faraaz Biyabani";
 </Layout>
 
 <style lang="scss">
+  @use "../../styles/constants";
+
+  .blog-index {
+    width: 100%;
+    max-width: constants.$prose-clamp;
+    margin-inline: auto;
+  }
+
   .post {
     display: flex;
     flex-direction: column;

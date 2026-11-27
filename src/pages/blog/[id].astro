@@ -77,13 +77,17 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
 </Layout>
 
 <style lang="scss" is:global>
+  @use "../../styles/constants";
+
   dl {
     display: flex;
     gap: 0.3rem;
   }
 
   article {
-    line-height: 1.5;
+    max-width: constants.$prose-clamp;
+    margin-inline: auto;
+    line-height: 1.6;
 
     code {
       background-color: var(--code-bg);
