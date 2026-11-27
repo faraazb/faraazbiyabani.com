@@ -11,26 +11,24 @@ const { icon, title } = Astro.props;
 
 <aside class="callout">
   <p class="callout__title">
-    {
-      icon ? (
-        <span class="callout__icon">
-          <Icon size={24} name={icon} />
-        </span>
-      ) : null
-    }
+    {icon ? (
+      <span class="callout__icon">
+        <Icon size={24} name={icon} />
+      </span>
+    ) : null}
     <span class="callout__title-text">{title}</span>
   </p>
   <slot />
 </aside>
 
-<style lang="scss">
+<style>
   .callout {
     background-color: var(--secondary);
     border-radius: 0.65rem;
     padding: 1.5rem;
-    // display: flex;
-    // align-items: flex-start;
-    // column-gap: 0.65rem;
+    /* display: flex; */
+    /* align-items: flex-start; */
+    /* column-gap: 0.65rem; */
 
     svg {
       flex-shrink: 0;
@@ -38,7 +36,7 @@ const { icon, title } = Astro.props;
   }
 </style>
 
-<style lang="scss" is:global>
+<style is:global>
   .callout > p {
     margin: 0;
   }

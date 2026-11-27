@@ -1,0 +1,6 @@
+/* Named breakpoints, resolved at build time by postcss-custom-media. */
+@custom-media --upto-phone (width <= 450px);
+@custom-media --upto-tablet (width <= 768px);
+@custom-media --below-tablet (width < 768px);
+@custom-media --from-tablet (width >= 768px);
+@custom-media --above-tablet (width > 768px);

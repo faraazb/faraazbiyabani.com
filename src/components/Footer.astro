@@ -7,10 +7,18 @@ const ICON_SIZE = 20;
 <footer id="footer">
   <div class="footer__content">
     <div class="footer-nav-links">
-      <Link href={"/#about"} type="secondary">About</Link>
-      <Link href={"/blog"} type="secondary">Blog</Link>
-      <Link href={"/resume"} type="secondary">Resume</Link>
-      <Link href={"/contact"} type="secondary">Contact</Link>
+      <Link href={"/#about"} type="secondary">
+        About
+      </Link>
+      <Link href={"/blog"} type="secondary">
+        Blog
+      </Link>
+      <Link href={"/resume"} type="secondary">
+        Resume
+      </Link>
+      <Link href={"/contact"} type="secondary">
+        Contact
+      </Link>
     </div>
     <div class="contact-links">
       <Link
@@ -41,20 +49,16 @@ const ICON_SIZE = 20;
   </div>
 </footer>
 
-<style lang="scss">
-  @use "@styles/include-media" as query;
-  @use "@styles/variables" as v;
-  @use "../styles/constants" as constants;
-
+<style>
   #footer {
-    border-top: thin dashed light-dark(v.$neutral-950, v.$neutral-400);
+    border-top: thin dashed light-dark(var(--neutral-950), var(--neutral-400));
     background-color: var(--secondary);
     backdrop-filter: saturate(180%) blur(20px);
     display: grid;
     grid-template-areas: "ml content mr";
     grid-template-rows: 100px 1fr;
-    grid-template-columns: 1fr constants.$content-clamp 1fr;
-    @include query.media("<=tablet") {
+    grid-template-columns: 1fr var(--content-clamp) 1fr;
+    @media (--upto-tablet) {
       padding: 1.75rem;
     }
   }
@@ -65,7 +69,7 @@ const ICON_SIZE = 20;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
     place-content: center;
-    @include query.media("<=tablet") {
+    @media (--upto-tablet) {
       align-items: center;
       justify-items: center;
     }

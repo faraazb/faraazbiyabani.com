@@ -11,15 +11,12 @@ import Root from "./Root.astro";
   </div>
 </Root>
 
-<style lang="scss">
-  @use "@styles/main";
-  @use "@styles/include-media" as query;
-  @use "../styles/constants" as constants;
+<style>
   .layout {
     flex-grow: 1;
     display: grid;
     grid-template-areas: "ml content mr";
-    grid-template-columns: 1fr constants.$content-clamp 1fr;
+    grid-template-columns: 1fr var(--content-clamp) 1fr;
   }
 
   .content {

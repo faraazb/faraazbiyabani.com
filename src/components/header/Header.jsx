@@ -1,6 +1,6 @@
 import { Fragment } from "preact/jsx-runtime";
 import { useState, useEffect, useCallback } from "preact/hooks";
-import "./header.scss";
+import "./header.css";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { Sun, Moon, Hamburger, FaraazBiyabani } from "@icons/index";
 import { setTheme, useTheme } from "src/store/theme";

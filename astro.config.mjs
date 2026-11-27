@@ -45,25 +45,4 @@ export default defineConfig({
     mdx(),
   ],
   site: "https://faraazbiyabani.com",
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          // Vite 8 dropped tsconfig `paths` resolution for Sass @use/@import.
-          // Map the `@styles/` alias back to src/styles and let Sass resolve partials.
-          importers: [
-            {
-              findFileUrl(url) {
-                if (!url.startsWith("@styles/")) return null;
-                return new URL(
-                  `./src/styles/${url.slice("@styles/".length)}`,
-                  import.meta.url,
-                );
-              },
-            },
-          ],
-        },
-      },
-    },
-  },
 });

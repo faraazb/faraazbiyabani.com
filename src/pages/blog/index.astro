@@ -26,26 +26,22 @@ const description = "Blog by Faraaz Biyabani";
   <div class="blog-index">
     <h1>Blog</h1>
     <ul>
-      {
-        blogPostLinks.map((post) => (
-          <li>
-            <div class="post">
-              <a href={`/blog/${post.slug}`}>{post.title}</a>
-              <time datetime={post.publishedAt}>{post.publishedDate}</time>
-            </div>
-          </li>
-        ))
-      }
+      {blogPostLinks.map((post) => (
+        <li>
+          <div class="post">
+            <a href={`/blog/${post.slug}`}>{post.title}</a>
+            <time datetime={post.publishedAt}>{post.publishedDate}</time>
+          </div>
+        </li>
+      ))}
     </ul>
   </div>
 </Layout>
 
-<style lang="scss">
-  @use "../../styles/constants";
-
+<style>
   .blog-index {
     width: 100%;
-    max-width: constants.$prose-clamp;
+    max-width: var(--prose-clamp);
     margin-inline: auto;
   }
 

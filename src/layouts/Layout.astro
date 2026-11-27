@@ -9,10 +9,7 @@ import Root from "./Root.astro";
       <slot />
     </main>
   </div>
-  <style lang="scss">
-    @use "@styles/main";
-    @use "@styles/include-media" as query;
-    @use "../styles/constants" as constants;
+  <style>
     .layout {
       flex-grow: 1;
       display: grid;
@@ -20,8 +17,10 @@ import Root from "./Root.astro";
         ". . ."
         "ml content mr"
         ". . .";
-      grid-template-rows: constants.$content-vertical-clamp 1fr constants.$content-vertical-clamp;
-      grid-template-columns: 1fr constants.$content-clamp 1fr;
+      grid-template-rows: var(--content-vertical-clamp) 1fr var(
+          --content-vertical-clamp
+        );
+      grid-template-columns: 1fr var(--content-clamp) 1fr;
     }
 
     .content {

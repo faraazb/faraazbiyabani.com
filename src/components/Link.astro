@@ -32,23 +32,17 @@ const className = classnames("link", classProp, {
 ---
 
 <a href={href ?? ""} class={className} {...rest}>
-  {
-    icon ? (
-      <Icon name={icon} size={18} {...(iconProps ? iconProps : {})} />
-    ) : null
-  }
-  {
-    type !== "icon" ? (
-      <span class="link__title">
-        <slot />
-      </span>
-    ) : null
-  }
+  {icon ? (
+    <Icon name={icon} size={18} {...(iconProps ? iconProps : {})} />
+  ) : null}
+  {type !== "icon" ? (
+    <span class="link__title">
+      <slot />
+    </span>
+  ) : null}
 </a>
 
-<style lang="scss">
-  @use "@styles/variables" as v;
-
+<style>
   .link {
     border-radius: 0.25rem;
     color: var(--foreground);
@@ -72,90 +66,90 @@ const className = classnames("link", classProp, {
     column-gap: 0.55rem;
     border: 1px solid transparent;
 
-    &--primary {
-      background-color: light-dark(v.$cyan-450, v.$cyan-800);
-      border-color: light-dark(v.$cyan-300, v.$cyan-700);
-
-      &:hover {
-        background-color: light-dark(v.$cyan-500, v.$cyan-700);
-      }
-
-      &:hover:not(:disabled) {
-        box-shadow: color-mix(in oklch, v.$neutral-900 12%, transparent) 0 3px
-          9px 0;
-        transform: translateY(-2px);
-      }
-    }
-
-    &--green {
-      background-color: light-dark(v.$emerald-200, v.$emerald-800);
-      border-color: light-dark(v.$emerald-300, v.$emerald-700);
-
-      &:hover {
-        background-color: light-dark(v.$emerald-300, v.$emerald-700);
-      }
-    }
-
-    &--pink {
-      background-color: light-dark(v.$pink-200, v.$pink-800);
-      border-color: light-dark(v.$pink-300, v.$pink-700);
-
-      &:hover {
-        background-color: light-dark(v.$pink-300, v.$pink-700);
-      }
-    }
-
-    &--yellow {
-      background-color: light-dark(v.$yellow-200, v.$yellow-800);
-      border-color: light-dark(v.$yellow-350, v.$yellow-700);
-
-      &:hover {
-        background-color: light-dark(v.$yellow-350, v.$yellow-700);
-      }
-    }
-
     &:focus {
-      outline: 3px solid light-dark(v.$blue-500, v.$blue-400);
+      outline: 3px solid light-dark(var(--blue-500), var(--blue-400));
+    }
+  }
+
+  .link--primary {
+    background-color: light-dark(var(--cyan-450), var(--cyan-800));
+    border-color: light-dark(var(--cyan-300), var(--cyan-700));
+
+    &:hover {
+      background-color: light-dark(var(--cyan-500), var(--cyan-700));
     }
 
-    &--icon {
-      padding: 0;
-      border: none;
+    &:hover:not(:disabled) {
+      box-shadow: color-mix(in oklch, var(--neutral-900) 12%, transparent) 0 3px
+        9px 0;
+      transform: translateY(-2px);
+    }
+  }
 
-      // &:hover {
-      //   background-color: var(--icon-button-hover);
-      // }
+  .link--green {
+    background-color: light-dark(var(--emerald-200), var(--emerald-800));
+    border-color: light-dark(var(--emerald-300), var(--emerald-700));
+
+    &:hover {
+      background-color: light-dark(var(--emerald-300), var(--emerald-700));
+    }
+  }
+
+  .link--pink {
+    background-color: light-dark(var(--pink-200), var(--pink-800));
+    border-color: light-dark(var(--pink-300), var(--pink-700));
+
+    &:hover {
+      background-color: light-dark(var(--pink-300), var(--pink-700));
+    }
+  }
+
+  .link--yellow {
+    background-color: light-dark(var(--yellow-200), var(--yellow-800));
+    border-color: light-dark(var(--yellow-350), var(--yellow-700));
+
+    &:hover {
+      background-color: light-dark(var(--yellow-350), var(--yellow-700));
+    }
+  }
+
+  .link--icon {
+    padding: 0;
+    border: none;
+
+    /* &:hover {
+      background-color: var(--icon-button-hover);
+    } */
+  }
+
+  .link--secondary {
+    padding: 0;
+    border-radius: 0;
+    text-decoration: none;
+    color: inherit;
+    line-height: 1;
+
+    &.contact-link {
+      display: flex;
     }
 
-    &--secondary {
-      padding: 0;
-      border-radius: 0;
-      text-decoration: none;
-      color: inherit;
-      line-height: 1;
-
-      &.contact-link {
-        display: flex;
-      }
-
-      .link__title {
-        background: linear-gradient(
-            0deg,
-            light-dark(v.$cyan-400, v.$cyan-600),
-            light-dark(v.$cyan-400, v.$cyan-600)
-          )
-          no-repeat right bottom / 0 var(--bg-h);
-        transition: background-size 350ms;
-        padding-bottom: 2px;
-        --bg-h: 4px;
-      }
+    .link__title {
+      background: linear-gradient(
+          0deg,
+          light-dark(var(--cyan-400), var(--cyan-600)),
+          light-dark(var(--cyan-400), var(--cyan-600))
+        )
+        no-repeat right bottom / 0 var(--bg-h);
+      transition: background-size 350ms;
+      padding-bottom: 2px;
+      --bg-h: 4px;
     }
+  }
 
-    &--secondary:where(:hover, :focus-visible) {
-      .link__title {
-        background-size: 100% var(--bg-h);
-        background-position-x: left;
-      }
+  .link--secondary:where(:hover, :focus-visible) {
+    .link__title {
+      background-size: 100% var(--bg-h);
+      background-position-x: left;
     }
   }
 </style>

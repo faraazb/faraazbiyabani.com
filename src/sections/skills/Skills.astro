@@ -14,32 +14,30 @@ const { heading, skills } = data;
 <section id="skills" class="skills-container">
   <h2 class="header-2">{heading}</h2>
   <ul class="skills">
-    {
-      skills.map(({ title, icon, mono }) => {
-        return (
-          <li class="skill">
-            <span class={classnames("li-icon", { mono: mono })}>
-              <Icon name={icon} />
-            </span>
-            {title}
-          </li>
-        );
-      })
-    }
+    {skills.map(({ title, icon, mono }) => {
+      return (
+        <li class="skill">
+          <span class={classnames("li-icon", { mono: mono })}>
+            <Icon name={icon} />
+          </span>
+          {title}
+        </li>
+      );
+    })}
   </ul>
 </section>
 
-<style lang="scss">
+<style>
   .skills-container {
     width: 100%;
   }
 
   .skills {
-    //width: 100%;
+    /* width: 100%; */
     display: grid;
-    //place-items: center;
+    /* place-items: center; */
     align-items: center;
-    //justify-items: center;
+    /* justify-items: center; */
 
     --grid-layout-gap: 30px;
     --grid-column-count: 4;
@@ -66,7 +64,7 @@ const { heading, skills } = data;
 
   .skill {
     display: flex;
-    //align-items: center;
+    /* align-items: center; */
     column-gap: 10px;
   }
 </style>

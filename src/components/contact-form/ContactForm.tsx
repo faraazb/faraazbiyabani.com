@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { PaperPlane } from "@icons/PaperPlane";
-import "./contact-form.scss";
+import "./contact-form.css";
 
 const PAGECLIP_FORM_NAME = import.meta.env.PUBLIC_PAGECLIP_FORM_NAME;
 const PAGECLIP_SITE_KEY = import.meta.env.PUBLIC_PAGECLIP_SITE_KEY;

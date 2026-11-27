@@ -15,55 +15,53 @@ const { heading, experiences } = data;
 <section id="experience">
   <h2 class="header-2">{heading}</h2>
   <div class="experiences">
-    {
-      experiences.map((experience) => {
-        const { roles, company } = experience;
-        return (
-          <div class="experience">
-            <div class="company-icon-container">
-              <a
-                class="company-link"
-                href={company.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  src={company.logo}
-                  class="company-icon"
-                  alt={`${company.title} logo`}
-                />
-              </a>
-            </div>
-            <div class="experience__information description">
-              <Link
-                type="secondary"
-                icon="ph:building-office"
-                href={company.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {company.title}
-              </Link>
-              <ul class="roles">
-                {roles.map(({ title, duration }) => (
-                  <li class="role">
-                    <div class="role__title">{title}</div>
-                    <div class="role__duration">
-                      <Icon name="ph:calendar-dots" />
-                      <span>{duration}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+    {experiences.map((experience) => {
+      const { roles, company } = experience;
+      return (
+        <div class="experience">
+          <div class="company-icon-container">
+            <a
+              class="company-link"
+              href={company.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Image
+                src={company.logo}
+                class="company-icon"
+                alt={`${company.title} logo`}
+              />
+            </a>
           </div>
-        );
-      })
-    }
+          <div class="experience__information description">
+            <Link
+              type="secondary"
+              icon="ph:building-office"
+              href={company.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {company.title}
+            </Link>
+            <ul class="roles">
+              {roles.map(({ title, duration }) => (
+                <li class="role">
+                  <div class="role__title">{title}</div>
+                  <div class="role__duration">
+                    <Icon name="ph:calendar-dots" />
+                    <span>{duration}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    })}
   </div>
 </section>
 
-<style lang="scss">
+<style>
   .roles {
     margin: 0;
     padding: 0.4rem;
@@ -81,7 +79,7 @@ const { heading, experiences } = data;
 
   .role__title {
     font-size: 1.2rem;
-    // margin-bottom: 10px;
+    /* margin-bottom: 10px; */
   }
 
   .role__duration {
@@ -102,10 +100,10 @@ const { heading, experiences } = data;
     margin-left: -3px;
   }
 
-  // .company-link__title {
-  //   // to offset the padding added by .underline-link
-  //   margin-bottom: -2px;
-  // }
+  /* .company-link__title { */
+  /*   // to offset the padding added by .underline-link */
+  /*   margin-bottom: -2px; */
+  /* } */
 
   .experience__information {
     display: flex;

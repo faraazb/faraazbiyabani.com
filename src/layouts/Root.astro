@@ -5,6 +5,7 @@ import { Header } from "@components/header";
 import { Theme } from "@components/theme";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
+import "@styles/main.css";
 
 const isProduction = import.meta.env.PROD;
 ---
@@ -28,11 +29,7 @@ const isProduction = import.meta.env.PROD;
       <slot />
       <Footer transition:persist />
     </div>
-    <style lang="scss" is:global>
-      @use "@styles/main";
-      @use "@styles/include-media" as query;
-      @use "../styles/constants" as constants;
-
+    <style is:global>
       .root {
         min-height: 100vh;
         display: flex;

@@ -1,23 +1,20 @@
-@use "@styles/include-media" as query;
-@use "../../styles/constants" as constants;
-
 #nav-header {
-  //width: 100%;
-  //height is assigned using grid-template-rows below
-  //min-height: 10%;
+  /* width: 100%; */
+  /* height is assigned using grid-template-rows below */
+  /* min-height: 10%; */
   position: sticky;
   top: 0;
   display: grid;
 
   --lr-margins: 12%;
-  @include query.media("<tablet") {
+  @media (--below-tablet) {
     --lr-margins: 8%;
   }
-  @include query.media(">=1440px") {
+  @media (width >= 1440px) {
     --lr-margins: 18%;
   }
   grid-template-rows: 80px 1fr;
-  grid-template-columns: 1fr [header] constants.$content-clamp 1fr;
+  grid-template-columns: 1fr [header] var(--content-clamp) 1fr;
   align-items: center;
   justify-content: center;
   backdrop-filter: saturate(180%) blur(20px);
@@ -43,7 +40,7 @@
 
 #nav-header.scroll-down {
   top: -100%;
-  //top: 0;
+  /* top: 0; */
 }
 
 .nav-link-container {
@@ -53,7 +50,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  @include query.media(">1920px") {
+  @media (width > 1920px) {
     max-width: 1440px;
   }
 }
@@ -75,7 +72,7 @@
   column-gap: 20px;
   align-items: center;
   justify-content: end;
-  @include query.media("<=tablet") {
+  @media (--upto-tablet) {
     display: none;
   }
 }
@@ -109,7 +106,7 @@
 .nav-button {
   grid-column-start: nav;
   margin-left: auto;
-  @include query.media(">tablet") {
+  @media (--above-tablet) {
     display: none;
   }
 }

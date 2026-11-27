@@ -26,12 +26,13 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
+    "@csstools/postcss-global-data": "^4.0.0",
     "@expressive-code/core": "^0.44.4",
     "@iconify-json/ph": "^1.2.2",
-    "include-media": "^2.0.0",
+    "postcss": "^8.5.34",
+    "postcss-custom-media": "^12.0.4",
     "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
-    "sass": "^1.108.2"
+    "prettier-plugin-astro": "^1.1.2"
   },
   "packageManager": "pnpm@10.6.3+sha512.bb45e34d50a9a76e858a95837301bfb6bd6d35aea2c5d52094fa497a467c43f5c440103ce2511e9e0a2f89c3d6071baac3358fc68ac6fb75e2ceb3d2736065e6"
 }

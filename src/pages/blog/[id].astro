@@ -63,12 +63,12 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
   <article>
     <h1>{post.data.title}</h1>
     <dl>
-      <dt><i>Published on</i></dt>
+      <dt>
+        <i>Published on</i>
+      </dt>
       <dd>
         <time datetime={post.data.publishedAt.toISOString()}>
-          <b>
-            {publishedOnDate}
-          </b>
+          <b>{publishedOnDate}</b>
         </time>
       </dd>
     </dl>
@@ -76,16 +76,14 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
   </article>
 </Layout>
 
-<style lang="scss" is:global>
-  @use "../../styles/constants";
-
+<style is:global>
   dl {
     display: flex;
     gap: 0.3rem;
   }
 
   article {
-    max-width: constants.$prose-clamp;
+    max-width: var(--prose-clamp);
     margin-inline: auto;
     line-height: 1.6;
 

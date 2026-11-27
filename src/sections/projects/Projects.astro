@@ -16,26 +16,22 @@ const { heading, projects } = data;
 <section id="projects" class="projects-container">
   <h2 class="header-2">{heading}</h2>
   <div class="projects">
-    {
-      projects.map((project) => {
-        const { accent, title, description, picture, links } = project;
-        return (
-          <ProjectCard
-            accent={accent}
-            title={title}
-            description={description}
-            links={links}
-            picture={picture}
-          />
-        );
-      })
-    }
+    {projects.map((project) => {
+      const { accent, title, description, picture, links } = project;
+      return (
+        <ProjectCard
+          accent={accent}
+          title={title}
+          description={description}
+          links={links}
+          picture={picture}
+        />
+      );
+    })}
   </div>
 </section>
 
-<style lang="scss">
-  @use "@styles/include-media" as query;
-
+<style>
   #projects {
     margin-bottom: 100px;
   }
