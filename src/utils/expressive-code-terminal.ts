@@ -124,7 +124,6 @@ export function expressiveCodeTerminal() {
           frameNode.properties ??= {};
           frameNode.properties.className = Array.from(
             new Set([
-              // @ts-expect-error TODO need to check
               ...(frameNode.properties.className ?? []),
               "has-terminal",
             ]),
