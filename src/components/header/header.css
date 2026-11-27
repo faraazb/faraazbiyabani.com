@@ -106,80 +106,193 @@
 .nav-button {
   grid-column-start: nav;
   margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: none;
   background: none;
-  color: inherit;
-  font: inherit;
+  color: var(--foreground);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   @media (--above-tablet) {
     display: none;
   }
 }
 
+/* Two bars that morph into an ✕ while the menu is open. */
+.nav-button__bars {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 1.5px;
+}
+
+.nav-button__bars::before,
+.nav-button__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform 350ms var(--menu-ease);
+}
+
+.nav-button__bars::before {
+  transform: translateY(-3.5px);
+}
+
+.nav-button__bars::after {
+  transform: translateY(3.5px);
+}
+
+#nav-header:has(.nav-menu-items:is(:popover-open, .is-open)) {
+  .nav-button__bars::before {
+    transform: rotate(45deg);
+  }
+
+  .nav-button__bars::after {
+    transform: rotate(-45deg);
+  }
+}
+
 /* Mobile menu: a native popover, so it opens/closes without JavaScript and
-   light-dismisses on tap outside or Esc. Closed state first, open state below. */
+   light-dismisses on tap outside or Esc. Closed state first, open state below.
+   The panel drops down like a curtain, then the links fade in one by one. */
+#nav-header {
+  /* iOS-style curves: quick start, long gentle settle when opening;
+     a short ease-in when closing. */
+  --menu-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --menu-ease-out: cubic-bezier(0.4, 0, 1, 1);
+}
+
 .nav-menu-items {
   /* Reset the UA popover styles. */
-  inset: 80px auto auto 0;
+  inset: 80px 0 auto 0;
   margin: 0;
   border: none;
-  overflow: visible;
+  padding: 0;
+  overflow: auto;
   color: inherit;
 
-  display: none;
-  flex-direction: column;
-  row-gap: 20px;
-  padding: 0 0 0 8%;
-  opacity: 0;
-  transform: translateY(-120%);
-  pointer-events: none;
-  box-shadow:
-    rgba(0, 0, 0, 0.05) 0 1px 24px 0,
-    rgba(0, 0, 0, 0.08) 0 0 0 1px;
-  border-bottom-left-radius: 0.8rem;
-  border-bottom-right-radius: 0.8rem;
-  backdrop-filter: saturate(180%) blur(20px);
-  background-color: var(--header-bg);
-  transition:
-    transform 300ms ease-in,
-    opacity 200ms ease-in,
-    padding 200ms ease-in,
-    display 300ms allow-discrete,
-    overlay 300ms allow-discrete;
-  z-index: 1;
   position: fixed;
   width: 100%;
+  height: calc(100dvh - 80px);
+  z-index: 1;
+  display: none;
+  backdrop-filter: saturate(180%) blur(20px);
+  background-color: var(--header-bg);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 250ms var(--menu-ease-out) 80ms,
+    display 330ms allow-discrete,
+    overlay 330ms allow-discrete;
 }
 
 /* :is() is forgiving, so browsers without :popover-open still match .is-open. */
 .nav-menu-items:is(:popover-open, .is-open) {
-  display: flex;
-  padding: 4% 0 40px 8%;
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+  display: block;
+  clip-path: inset(0);
   transition:
-    background-color 0.5s cubic-bezier(0.28, 0.11, 0.32, 1),
-    transform 450ms cubic-bezier(0.28, 0.11, 0.32, 1),
-    opacity 250ms ease,
-    padding 250ms ease,
+    clip-path 450ms var(--menu-ease),
     display 450ms allow-discrete,
     overlay 450ms allow-discrete;
 
   @starting-style {
-    padding: 0 0 0 8%;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.nav-menu-list {
+  width: var(--content-clamp);
+  margin: 0 auto;
+  padding: 1.25rem 0 2.5rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.25rem;
+}
+
+.nav-menu-list > li {
+  opacity: 0;
+  transform: translateY(-8px);
+  /* Closing: everything fades out together, quickly. */
+  transition:
+    opacity 120ms var(--menu-ease-out),
+    transform 120ms var(--menu-ease-out);
+}
+
+.nav-menu-items:is(:popover-open, .is-open) .nav-menu-list > li {
+  opacity: 1;
+  transform: none;
+  /* Opening: links follow the curtain down, staggered by --i. */
+  transition:
+    opacity 350ms var(--menu-ease),
+    transform 450ms var(--menu-ease);
+  transition-delay: calc(60ms + var(--i) * 35ms);
+
+  @starting-style {
     opacity: 0;
-    transform: translateY(-120%);
+    transform: translateY(-8px);
   }
 }
 
 .nav-menu-item {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-menu-item--theme {
+  display: flex;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--secondary-foreground);
+}
+
+.nav-menu-item--theme:hover {
+  background: none;
 }
 
 .nav-menu-item:focus-visible {
   outline: 3px solid #4369a8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu-items,
+  .nav-menu-items:is(:popover-open, .is-open),
+  .nav-menu-list > li,
+  .nav-menu-items:is(:popover-open, .is-open) .nav-menu-list > li {
+    clip-path: none;
+    transform: none;
+    transition-property: opacity, display, overlay;
+    transition-delay: 0s;
+  }
+
+  .nav-menu-items {
+    opacity: 0;
+  }
+
+  .nav-menu-items:is(:popover-open, .is-open) {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
 }
 
 /* Show the icon for the theme you'd switch to: moon in light, sun in dark. */

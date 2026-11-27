@@ -1,5 +1,5 @@
 ---
-import { FaraazBiyabani, Hamburger, Moon, Sun } from "@icons/index";
+import { FaraazBiyabani, Moon, Sun } from "@icons/index";
 import "./header.css";
 
 const links = [
@@ -44,24 +44,30 @@ const links = [
       popovertarget="nav-menu"
       aria-label="Menu"
     >
-      <Hamburger />
+      <span class="nav-button__bars" aria-hidden="true"></span>
     </button>
   </div>
   <nav id="nav-menu" class="nav-menu-items" popover aria-label="Main">
-    <button
-      type="button"
-      class="nav-menu-item icon-button theme-toggle"
-      aria-label="Switch theme"
-    >
-      <Moon class="theme-icon theme-icon--moon" />
-      <Sun class="theme-icon theme-icon--sun" />
-      <span class="icon-button-label">Switch Theme</span>
-    </button>
-    {links.map(({ href, label }) => (
-      <a href={href} class="nav-menu-item">
-        {label}
-      </a>
-    ))}
+    <ul class="nav-menu-list">
+      {links.map(({ href, label }, i) => (
+        <li style={`--i: ${i}`}>
+          <a href={href} class="nav-menu-item">
+            {label}
+          </a>
+        </li>
+      ))}
+      <li style={`--i: ${links.length}`}>
+        <button
+          type="button"
+          class="nav-menu-item nav-menu-item--theme icon-button theme-toggle"
+          aria-label="Switch theme"
+        >
+          <Moon class="theme-icon theme-icon--moon" />
+          <Sun class="theme-icon theme-icon--sun" />
+          <span class="icon-button-label">Switch Theme</span>
+        </button>
+      </li>
+    </ul>
   </nav>
 </header>
 
@@ -107,6 +113,29 @@ const links = [
     if ((event.target as Element).closest(".nav-menu-item")) closeMenu();
   });
   document.addEventListener("astro:after-swap", closeMenu);
+
+  // Close the menu once the page is scrolled (ignoring tiny incidental scrolls).
+  const isMenuOpen = () =>
+    hasPopover
+      ? menu.matches(":popover-open")
+      : menu.classList.contains("is-open");
+  let scrollYAtOpen = 0;
+  menu.addEventListener("toggle", (event) => {
+    if ((event as ToggleEvent).newState === "open")
+      scrollYAtOpen = window.scrollY;
+  });
+  header.querySelector(".nav-button")!.addEventListener("click", () => {
+    scrollYAtOpen = window.scrollY;
+  });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (isMenuOpen() && Math.abs(window.scrollY - scrollYAtOpen) > 10) {
+        closeMenu();
+      }
+    },
+    { passive: true },
+  );
 
   // Hide the header while scrolling down, show it again when scrolling up.
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
