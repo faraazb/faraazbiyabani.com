@@ -76,7 +76,7 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
   </article>
 </Layout>
 
-<style is:global>
+<style>
   dl {
     display: flex;
     gap: 0.3rem;
@@ -86,37 +86,38 @@ const publishedOnDate = post.data.publishedAt.toLocaleDateString("en-US", {
     max-width: var(--prose-clamp);
     margin-inline: auto;
     line-height: 1.6;
+  }
 
-    code {
-      background-color: var(--code-bg);
-      padding: 0.125em 0.25em;
-      border-radius: 0.25rem;
-      font-size: calc(1em - 10%);
-    }
+  /* Everything below targets rendered MDX, which scoped styles don't reach. */
+  article :global(code) {
+    background-color: var(--code-bg);
+    padding: 0.125em 0.25em;
+    border-radius: 0.25rem;
+    font-size: calc(1em - 10%);
+  }
 
-    a:not([href^="#"]) {
-      color: var(--link);
-      text-decoration: none;
-      transition: all 0.2s ease-in-out;
-    }
+  article :global(a:not([href^="#"])) {
+    color: var(--link);
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+  }
 
-    a:not([href^="#"]):hover {
-      text-decoration: underline;
-    }
+  article :global(a:not([href^="#"]):hover) {
+    text-decoration: underline;
+  }
 
-    table {
-      border-collapse: collapse;
-      text-align: left;
+  article :global(table) {
+    border-collapse: collapse;
+    text-align: left;
+  }
 
-      th {
-        font-weight: 500;
-      }
+  article :global(th) {
+    font-weight: 500;
+  }
 
-      td,
-      th {
-        padding: 0.75rem;
-        border: 1px solid var(--border);
-      }
-    }
+  article :global(td),
+  article :global(th) {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
   }
 </style>

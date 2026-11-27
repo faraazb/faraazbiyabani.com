@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import CompanyIcon from "@components/CompanyIcon.astro";
 import type { Achievements } from "./achievements.schema";
 
 interface Props {
@@ -16,11 +16,7 @@ const { heading, achievements } = data;
     {achievements.map(({ title, description, logo, url }) => {
       return (
         <div class="achievement">
-          <div class="company-icon-container">
-            <a class="company-link" href={url} target="_blank" rel="noreferrer">
-              <Image src={logo} alt={`${title} logo`} class="company-icon" />
-            </a>
-          </div>
+          <CompanyIcon href={url} src={logo} alt={`${title} logo`} />
           <div class="achievement__description">
             <div class="achievement__title">{title}</div>
             <div class="achievement__details">{description}</div>
@@ -32,6 +28,17 @@ const { heading, achievements } = data;
 </section>
 
 <style>
+  .achievements {
+    display: flex;
+    flex-direction: column;
+    row-gap: 35px;
+  }
+
+  .achievement {
+    display: flex;
+    column-gap: 20px;
+  }
+
   .achievement__description {
     display: flex;
     flex-direction: column;

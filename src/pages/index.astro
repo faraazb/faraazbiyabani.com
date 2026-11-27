@@ -30,7 +30,7 @@ const title = "Faraaz Biyabani";
   <Projects data={{ heading: "Projects", projects: projects }} />
 </IndexLayout>
 
-<style is:global>
+<style>
   .container {
     width: 100%;
     margin-top: var(--section-margin-top);
@@ -38,52 +38,5 @@ const title = "Faraaz Biyabani";
     grid-template-columns: repeat(auto-fill, minmax(min(450px, 100%), 1fr));
     grid-row-gap: var(--section-margin-top);
     grid-column-gap: 50px;
-  }
-
-  .experiences,
-  .achievements {
-    display: flex;
-    flex-direction: column;
-    row-gap: 35px;
-  }
-
-  .experience,
-  .achievement {
-    display: flex;
-    column-gap: 20px;
-  }
-
-  .achievement > a {
-    height: fit-content;
-  }
-
-  .company-icon-container {
-    height: 50px;
-    width: 50px;
-    min-width: 50px;
-    aspect-ratio: 1 / 1;
-    background-color: var(--secondary);
-    box-shadow:
-      rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
-      rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-    border-radius: 5px;
-    padding: 5px;
-  }
-
-  .company-icon-container:hover {
-    background-color: var(--icon-container-hover);
-  }
-
-  .company-icon {
-    height: 100%;
-    width: 100%;
-    border-radius: 5px;
-    object-fit: cover;
-  }
-
-  .company-link {
-    display: inline-block;
-    height: 100%;
-    width: 100%;
   }
 </style>

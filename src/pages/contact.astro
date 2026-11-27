@@ -11,13 +11,16 @@ const title = "Contact - Faraaz Biyabani";
     <title>{title}</title>
     <CommonSeo />
   </Fragment>
-  <ContactForm client:load />
+  <div class="contact-page">
+    <ContactForm client:load />
+  </div>
   <script is:inline src="https://s.pageclip.co/v1/pageclip.js"></script>
 </Layout>
 
-<style is:global>
-  .content {
+<style>
+  .contact-page {
     display: grid;
     place-items: center;
+    height: 100%;
   }
 </style>

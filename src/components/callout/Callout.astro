@@ -34,10 +34,9 @@ const { icon, title } = Astro.props;
       flex-shrink: 0;
     }
   }
-</style>
 
-<style is:global>
-  .callout > p {
+  /* Slotted paragraphs come from the caller, so they need :global(). */
+  .callout > :global(p) {
     margin: 0;
   }
 </style>

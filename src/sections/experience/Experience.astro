@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import CompanyIcon from "@components/CompanyIcon.astro";
 import Link from "@components/Link.astro";
 import type { Experience } from "./experience.schema";
 import { Icon } from "astro-icon/components";
@@ -19,20 +19,11 @@ const { heading, experiences } = data;
       const { roles, company } = experience;
       return (
         <div class="experience">
-          <div class="company-icon-container">
-            <a
-              class="company-link"
-              href={company.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Image
-                src={company.logo}
-                class="company-icon"
-                alt={`${company.title} logo`}
-              />
-            </a>
-          </div>
+          <CompanyIcon
+            href={company.url}
+            src={company.logo}
+            alt={`${company.title} logo`}
+          />
           <div class="experience__information description">
             <Link
               type="secondary"
@@ -62,6 +53,17 @@ const { heading, experiences } = data;
 </section>
 
 <style>
+  .experiences {
+    display: flex;
+    flex-direction: column;
+    row-gap: 35px;
+  }
+
+  .experience {
+    display: flex;
+    column-gap: 20px;
+  }
+
   .roles {
     margin: 0;
     padding: 0.4rem;
